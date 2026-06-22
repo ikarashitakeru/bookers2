@@ -1,0 +1,62 @@
+<div class="container">
+
+  <div class="row">
+
+    <div class="col-md-3">
+
+      <!-- ユーザプロフィール -->
+      <h2>User info</h2>
+      <%= render 'users/profile', user: @user %>
+
+      <!-- 新規投稿 -->
+      <h2>New book</h2>
+      <%= render 'books/form', book: @book_new %>
+
+    </div>
+
+    <div class="col-md-8 offset-md-1">
+
+      <h2>Book detail</h2>
+
+      <table class="table">
+        <tbody>
+        <tr>
+          <td>
+            <%= link_to user_path(@book.user) do %>
+              <%= image_tag "sample-author1.jpg", size: "100x100" %><br>
+              <%= @book.user.name %>
+            <% end %>
+          </td>
+
+          <td>
+            <%= link_to @book.title, book_path(@book) %>
+          </td>
+
+          <td>
+            <%= @book.body %>
+          </td>
+
+          <% if @book.user == current_user %>
+            <td>
+              <%= link_to "Edit", edit_book_path(@book),
+                  class: "btn btn-success btn-sm" %>
+            </td>
+
+            <td>
+              <%= link_to "Destroy", book_path(@book),
+                  data: { turbo_method: :delete,
+                          turbo_confirm: "本当に削除しますか？" },
+                  class: "btn btn-danger btn-sm" %>
+            </td>
+          <% end %>
+        </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+</div>
