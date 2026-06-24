@@ -1,10 +1,8 @@
 class User < ApplicationRecord
-  devise :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable
+  has_secure_password
 
   has_many :books, dependent: :destroy
-  has_many :favorites, dependent: :destroy
-  has_many :book_comments, dependent: :destroy
+  has_many :sessions, dependent: :destroy
 
   has_one_attached :profile_image
 
@@ -21,11 +19,14 @@ class User < ApplicationRecord
     profile_image.variant(resize_to_limit: [width, height]).processed
   end
 
-  # バリデーション
   validates :name,
             presence: true,
             length: { minimum: 2, maximum: 20 },
-            uniqueness: true   # ←これを追加
+            uniqueness: true
+
+  validates :email_address,
+            presence: true,
+            uniqueness: true
 
   validates :introduction,
             length: { maximum: 50 },

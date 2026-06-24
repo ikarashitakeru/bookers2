@@ -1,15 +1,12 @@
 Rails.application.routes.draw do
+  root 'homes#top'
+  get 'home/about', to: 'homes#about'
 
-  devise_for :users
+  resource :session, only: [:new, :create, :destroy]
 
-  # トップページ
- root 'homes#top'
- get 'home/about', to: 'homes#about'
+  get 'users/sign_up', to: 'users#new', as: :new_user
+  post 'users', to: 'users#create'
 
-  # ユーザー
-  resources :users, only: [:show, :index, :edit, :update]
-
-  # 本（投稿）
+  resources :users, only: [:index, :show, :edit, :update]
   resources :books
-
 end
