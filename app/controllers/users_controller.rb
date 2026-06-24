@@ -42,10 +42,6 @@ class UsersController < ApplicationController
     return
   end
 
-  if params[:user][:profile_image].present?
-    @user.profile_image.attach(params[:user][:profile_image])
-  end
-
   if @user.update(user_params)
     flash[:success] = "successfully updated"
     redirect_to user_path(@user)
@@ -53,7 +49,7 @@ class UsersController < ApplicationController
     flash.now[:error] = "error"
     render :edit, status: :unprocessable_entity
   end
-end 
+end
   private
 
   def user_params

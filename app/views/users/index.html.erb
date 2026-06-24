@@ -32,7 +32,7 @@
         <tbody>
           <% @users.each do |user| %>
             <tr>
-              <td><%= image_tag "sample-author1.jpg", size: "100x100" %></td>
+              <td><%= image_tag user.get_profile_image(100, 100) %></td>
               <td><%= user.name %></td>
               <td><%= link_to "Show", user_path(user) %></td>
             </tr>
