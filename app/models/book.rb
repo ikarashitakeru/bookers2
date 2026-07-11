@@ -10,4 +10,21 @@ class Book < ApplicationRecord
   def favorited_by?(user)
     favorites.exists?(user_id: user.id)
   end
+
+  def self.search_for(word, search_method)
+    escaped_word = ActiveRecord::Base.sanitize_sql_like(word)
+
+    case search_method
+    when "perfect"
+      where(title: word)
+    when "forward"
+      where("title LIKE ?", "#{escaped_word}%")
+    when "backward"
+      where("title LIKE ?", "%#{escaped_word}")
+    when "partial"
+      where("title LIKE ?", "%#{escaped_word}%")
+    else
+      none
+    end
+  end
 end

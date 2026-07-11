@@ -2,14 +2,15 @@
 <html>
   <head>
     <title>Bookers2</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <%= stylesheet_link_tag "application", media: "all" %>
     <%= javascript_importmap_tags %>
   </head>
 
@@ -17,10 +18,13 @@
     <header>
       <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
+
           <%= link_to "Bookers", root_path, class: "navbar-brand" %>
 
           <ul class="navbar-nav ms-auto d-flex flex-row">
+
             <% if user_signed_in? %>
+
               <li class="nav-item me-3">
                 <%= link_to user_path(current_user), class: "nav-link text-white" do %>
                   <i class="fas fa-home"></i> Home
@@ -40,11 +44,15 @@
               </li>
 
               <li class="nav-item">
-                <%= link_to session_path, data: { turbo_method: :delete }, class: "nav-link text-white" do %>
+                <%= link_to session_path,
+                            data: { turbo_method: :delete },
+                            class: "nav-link text-white" do %>
                   <i class="fas fa-sign-out-alt"></i> Log out
                 <% end %>
               </li>
+
             <% else %>
+
               <li class="nav-item me-3">
                 <%= link_to root_path, class: "nav-link text-white" do %>
                   <i class="fas fa-home"></i> Home
@@ -68,24 +76,65 @@
                   <i class="fas fa-sign-in-alt"></i> Log in
                 <% end %>
               </li>
+
             <% end %>
+
           </ul>
+
         </div>
       </nav>
     </header>
 
-    <div class="body">
-      <div class="container">
-        <p class="notice"><%= notice %></p>
-        <p class="alert"><%= alert %></p>
-        <p><%= flash[:success] %></p>
+    <% if user_signed_in? %>
+      <div class="container mt-3">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
 
-        <%= yield %>
+            <%= form_with url: search_path, method: :get, local: true do |f| %>
+
+              <div class="row g-2">
+
+                <div class="col-md-4">
+                  <%= f.text_field :word,
+                                   value: params[:word],
+                                   placeholder: "検索ワード",
+                                   class: "form-control" %>
+                </div>
+
+                <div class="col-md-3">
+                  <%= f.select :range,
+                               [["User", "User"], ["Book", "Book"]],
+                               {},
+                               class: "form-select" %>
+                </div>
+
+                <div class="col-md-3">
+                  <%= f.select :search_method,
+                               [
+                                 ["完全一致", "perfect"],
+                                 ["前方一致", "forward"],
+                                 ["後方一致", "backward"],
+                                 ["部分一致", "partial"]
+                               ],
+                               {},
+                               class: "form-select" %>
+                </div>
+
+                <div class="col-md-2">
+                  <%= f.submit "検索",
+                               class: "btn btn-primary w-100" %>
+                </div>
+
+              </div>
+
+            <% end %>
+
+          </div>
+        </div>
       </div>
-    </div>
+    <% end %>
 
-    <footer class="text-center mt-5">
-      <p>CopyRight Infratop.inc</p>
-    </footer>
+    <%= yield %>
+
   </body>
 </html>

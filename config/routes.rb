@@ -1,21 +1,20 @@
 Rails.application.routes.draw do
-  root 'homes#top'
-  get 'home/about', to: 'homes#about'
+  root "homes#top"
 
   resource :session, only: [:new, :create, :destroy]
 
-  get 'users/sign_up', to: 'users#new', as: :new_user
-  post 'users', to: 'users#create'
+  get "home/about", to: "homes#about", as: :about
+  get "search", to: "searches#search"
 
   resources :users do
-  member do
-    get :followings
-    get :followers
+    member do
+      get :followings
+      get :followers
+    end
+
+    resource :relationship, only: [:create, :destroy]
   end
 
-  resource :relationship, only: [:create, :destroy]
-end
-  resources :books
   resources :books do
     resources :book_comments, only: [:create, :destroy]
     resource :favorite, only: [:create, :destroy]

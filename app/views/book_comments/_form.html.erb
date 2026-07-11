@@ -1,0 +1,22 @@
+<%= form_with model: [book, book_comment] do |f| %>
+  <% if book_comment.errors.any? %>
+    <div class="alert alert-danger">
+      <%= book_comment.errors.count %>件のエラーが発生しました。
+
+      <ul class="mb-0">
+        <% book_comment.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.text_area :comment,
+                    rows: 5,
+                    placeholder: "コメントをここに",
+                    class: "form-control" %>
+  </div>
+
+  <%= f.submit "送信", class: "btn btn-primary" %>
+<% end %>

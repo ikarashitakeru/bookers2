@@ -1,0 +1,17 @@
+<% if @book_comment.persisted? %>
+  <%= turbo_stream.update dom_id(@book, :comments) do %>
+    <%= render "book_comments/comments", book: @book %>
+  <% end %>
+
+  <%= turbo_stream.update dom_id(@book, :comment_form) do %>
+    <%= render "book_comments/form",
+               book: @book,
+               book_comment: BookComment.new %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.update dom_id(@book, :comment_form) do %>
+    <%= render "book_comments/form",
+               book: @book,
+               book_comment: @book_comment %>
+  <% end %>
+<% end %>
