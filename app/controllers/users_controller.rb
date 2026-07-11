@@ -55,4 +55,16 @@ end
   def user_params
     params.require(:user).permit(:name, :email_address, :password, :password_confirmation, :introduction, :profile_image)
   end
+
+  def followings
+  @user = User.find(params[:id])
+  @users = @user.followings
+  @book = Book.new
+end
+
+def followers
+  @user = User.find(params[:id])
+  @users = @user.followers
+  @book = Book.new
+end
 end

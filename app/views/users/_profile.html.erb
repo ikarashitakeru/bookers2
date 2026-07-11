@@ -1,19 +1,44 @@
-<%= image_tag user.get_profile_image(100, 100) %>
-
 <table class="table">
-  <tbody>
-    <tr>
-      <th>name</th>
-      <th><%= user.name %></th>
-    </tr>
+  <tr>
+    <td colspan="2" class="text-center">
+      <%= image_tag user.get_profile_image(100, 100) %>
+    </td>
+  </tr>
 
-    <tr>
-      <th>introduction</th>
-      <th><%= user.introduction %></th>
-    </tr>
-  </tbody>
+  <tr>
+    <th>name</th>
+    <td><%= user.name %></td>
+  </tr>
+
+  <tr>
+    <th>introduction</th>
+    <td><%= user.introduction %></td>
+  </tr>
+
+  <tr>
+    <th>follows</th>
+    <td>
+      <%= link_to user.followings.count,
+                  followings_user_path(user) %>
+    </td>
+  </tr>
+
+  <tr>
+    <th>followers</th>
+    <td>
+      <%= link_to user.followers.count,
+                  followers_user_path(user) %>
+    </td>
+  </tr>
 </table>
 
-<%= link_to edit_user_path(user), class: "btn btn-outline-secondary btn-block" do %>
-  <i class="fas fa-user-cog"></i>
+<% unless current_user == user %>
+  <%= render "relationships/button", user: user %>
+<% end %>
+
+<% if current_user == user %>
+  <%= link_to edit_user_path(user),
+              class: "btn btn-outline-secondary w-100" do %>
+    <i class="fa-solid fa-user-gear"></i>
+  <% end %>
 <% end %>
