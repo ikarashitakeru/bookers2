@@ -16,6 +16,7 @@ class BooksController < ApplicationController
     @book = Book.find(params[:id])
     @user = @book.user
     @book_new = Book.new
+    @book_comment = BookComment.new
   end
 
   def create
@@ -58,6 +59,9 @@ class BooksController < ApplicationController
 
   def correct_user
     @book = Book.find(params[:id])
-    redirect_to books_path unless @book.user == current_user
+
+    unless @book.user == current_user
+      redirect_to books_path
+    end
   end
 end

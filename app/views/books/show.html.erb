@@ -20,43 +20,98 @@
 
       <table class="table">
         <tbody>
-        <tr>
-          <td>
-            <%= link_to user_path(@book.user) do %>
-              <%= image_tag @book.user.get_profile_image(100, 100) %>
-              <%= @book.user.name %>
+          <tr>
+            <td>
+              <%= link_to user_path(@book.user) do %>
+                <%= image_tag @book.user.get_profile_image(100, 100) %>
+                <%= @book.user.name %>
+              <% end %>
+            </td>
+
+            <td>
+              <%= link_to @book.title, book_path(@book) %>
+            </td>
+
+            <td>
+              <%= @book.body %>
+            </td>
+
+            <td>
+  <% if @book.favorited_by?(current_user) %>
+    <%= link_to book_favorite_path(@book),
+        data: { turbo_method: :delete } do %>
+      ♥<%= @book.favorites.count %>
+    <% end %>
+  <% else %>
+    <%= link_to book_favorite_path(@book),
+        data: { turbo_method: :post } do %>
+      ♡<%= @book.favorites.count %>
+    <% end %>
+  <% end %>
+</td>
+    
+            <% if @book.user == current_user %>
+              <td>
+                <%= link_to "Edit",
+                    edit_book_path(@book),
+                    class: "btn btn-success btn-sm" %>
+              </td>
+
+              <td>
+                <%= link_to "Destroy",
+                    book_path(@book),
+                    data: {
+                      turbo_method: :delete,
+                      turbo_confirm: "本当に削除しますか？"
+                    },
+                    class: "btn btn-danger btn-sm" %>
+              </td>
             <% end %>
-          </td>
+          </tr>
+        </tbody>
+      </table>
 
-          <td>
-            <%= link_to @book.title, book_path(@book) %>
-          </td>
+      <!-- コメント数 -->
+      <p>
+        コメント数：<%= @book.book_comments.count %>
+      </p>
 
-          <td>
-            <%= @book.body %>
-          </td>
+      <!-- コメント一覧 -->
+      <% @book.book_comments.each do |book_comment| %>
+        <div class="mb-3">
+          <%= image_tag book_comment.user.get_profile_image(50, 50) %>
 
-          <% if @book.user == current_user %>
-            <td>
-              <%= link_to "Edit", edit_book_path(@book),
-                  class: "btn btn-success btn-sm" %>
-            </td>
+          <%= link_to book_comment.user.name,
+              user_path(book_comment.user) %>
 
-            <td>
-              <%= link_to "Destroy", book_path(@book),
-                  data: { turbo_method: :delete,
-                          turbo_confirm: "本当に削除しますか？" },
-                  class: "btn btn-danger btn-sm" %>
-            </td>
+          <%= book_comment.comment %>
+
+          <% if book_comment.user == current_user %>
+            <%= link_to "Destroy",
+                book_book_comment_path(@book, book_comment),
+                data: {
+                  turbo_method: :delete,
+                  turbo_confirm: "本当に削除しますか？"
+                },
+                class: "btn btn-danger btn-sm" %>
           <% end %>
-        </tr>
-      </tbody>
-    </table>
+        </div>
+      <% end %>
+
+      <!-- コメント投稿フォーム -->
+      <%= form_with model: [@book, @book_comment] do |f| %>
+        <div class="mb-3">
+          <%= f.text_area :comment,
+              rows: 5,
+              placeholder: "コメントをここに",
+              class: "form-control" %>
+        </div>
+
+        <%= f.submit "送信", class: "btn btn-primary" %>
+      <% end %>
 
     </div>
 
   </div>
-
-</div>
 
 </div>
